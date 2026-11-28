@@ -49,15 +49,21 @@
         commerce &amp; AI workflows? Send a message below!
       </p>
 
-      <form id="contact-form" class="contact-form">
+      <!-- Connected to Formspree endpoint -->
+      <form
+        id="contact-form"
+        class="contact-form"
+        action="https://formspree.io/f/meagwllj"
+        method="POST"
+      >
         <label for="contact-name">Your Name</label>
-        <input type="text" id="contact-name" placeholder="Jordan Lee" required />
+        <input type="text" id="contact-name" name="name" placeholder="Jordan Lee" required />
 
         <label for="contact-email">Email Address</label>
-        <input type="email" id="contact-email" placeholder="jordan@example.com" required />
+        <input type="email" id="contact-email" name="email" placeholder="jordan@example.com" required />
 
         <label for="service-type">Topic / Collaboration</label>
-        <select id="service-type" required>
+        <select id="service-type" name="topic" required>
           <option value="">Select a topic...</option>
           <option value="AI Creative Design">AI Creative Design (Video &amp; Visuals)</option>
           <option value="AI Digital Craftsmanship">AI Digital Craftsmanship (Websites)</option>
@@ -69,7 +75,7 @@
         </select>
 
         <label for="contact-msg">Message</label>
-        <textarea id="contact-msg" rows="4" placeholder="Share your idea, question, or project details..." required></textarea>
+        <textarea id="contact-msg" name="message" rows="4" placeholder="Share your idea, question, or project details..." required></textarea>
 
         <button type="submit" class="btn">Send Message</button>
       </form>

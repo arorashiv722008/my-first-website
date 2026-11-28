@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connect - CRAFTORA | Shiv Arora</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="logo-scene" aria-hidden="true">
+    <div class="logo-3d" id="logo-3d">
+      <div class="craft-ring ring-coral"></div>
+      <div class="craft-ring ring-amber"></div>
+      <div class="craft-ring ring-mint"></div>
+      <div class="craft-star"></div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 200 200" class="brand-svg" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(35 100 100)" fill="none" stroke="#FFFFFF" stroke-width="16" />
+        <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(-35 100 100)" fill="none" stroke="#FFFFFF" stroke-width="16" opacity="0.75" />
+        <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(90 100 100)" fill="none" stroke="#C92A2A" stroke-width="16" />
+        <path d="M100 72 L107 93 L128 100 L107 107 L100 128 L93 107 L72 100 L93 93 Z" fill="#FFFFFF" />
+      </svg>
+      <span>CRAFTORA</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="services.html">Services</a>
+      <a href="skills.html">Skills</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Connect</a>
+    </nav>
+    <form id="site-search-form" class="nav-search">
+      <input type="search" id="site-search-input" placeholder="Search skills, tools..." aria-label="Search site" />
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+  </header>
+  <div id="search-results" class="search-results" hidden></div>
+
+  <main class="container">
+    <section class="card form-card">
+      <span class="badge">CRAFTORA &middot; AI Design &amp; Digital Craftsmanship</span>
+      <h1>Let's Connect</h1>
+      <p>
+        Want to collaborate on AI creative design, handcrafted web builds, or
+        commerce &amp; AI workflows? Send a message below!
+      </p>
+
+      <form id="contact-form" class="contact-form">
+        <label for="contact-name">Your Name</label>
+        <input type="text" id="contact-name" placeholder="Jordan Lee" required />
+
+        <label for="contact-email">Email Address</label>
+        <input type="email" id="contact-email" placeholder="jordan@example.com" required />
+
+        <label for="service-type">Topic / Collaboration</label>
+        <select id="service-type" required>
+          <option value="">Select a topic...</option>
+          <option value="AI Creative Design">AI Creative Design (Video &amp; Visuals)</option>
+          <option value="AI Digital Craftsmanship">AI Digital Craftsmanship (Websites)</option>
+          <option value="GEO (Generative Engine Optimization)">GEO (Generative Engine Optimization)</option>
+          <option value="ChatGPT Ads">ChatGPT Ads</option>
+          <option value="AI Tools & Workflows">AI Tools &amp; Workflows</option>
+          <option value="Business & Commerce Project">Business &amp; Commerce Project</option>
+          <option value="Networking / General">Networking / General</option>
+        </select>
+
+        <label for="contact-msg">Message</label>
+        <textarea id="contact-msg" rows="4" placeholder="Share your idea, question, or project details..." required></textarea>
+
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+
+      <p id="contact-status" class="status-msg"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 CRAFTORA &middot; Shiv Arora &middot; AI Design &amp; Digital Craftsmanship.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

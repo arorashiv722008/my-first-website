@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CRAFTORA - AI Creative Craft &amp; Design Studio | Shiv Arora</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- True 3D Craftora Logo (rotates in 3D on scroll, nothing displayed on it) -->
+  <div class="logo-scene" aria-hidden="true">
+    <div class="logo-3d" id="logo-3d">
+      <div class="craft-ring ring-coral"></div>
+      <div class="craft-ring ring-amber"></div>
+      <div class="craft-ring ring-mint"></div>
+      <div class="craft-star"></div>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <a href="index.html" class="brand">
+      <svg viewBox="0 0 200 200" class="brand-svg" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(35 100 100)" fill="none" stroke="#FFFFFF" stroke-width="16" />
+        <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(-35 100 100)" fill="none" stroke="#FFFFFF" stroke-width="16" opacity="0.75" />
+        <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(90 100 100)" fill="none" stroke="#C92A2A" stroke-width="16" />
+        <path d="M100 72 L107 93 L128 100 L107 107 L100 128 L93 107 L72 100 L93 93 Z" fill="#FFFFFF" />
+      </svg>
+      <span>CRAFTORA</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="services.html">Services</a>
+      <a href="skills.html">Skills</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Connect</a>
+    </nav>
+    <form id="site-search-form" class="nav-search">
+      <input type="search" id="site-search-input" placeholder="Search skills, tools..." aria-label="Search site" />
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+  </header>
+  <div id="search-results" class="search-results" hidden></div>
+
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero card">
+      <span class="badge">AI Creative Craft &amp; Design Studio &middot; By Shiv Arora</span>
+      <h1>Empowering Creators &amp; Digital Artisans through <span class="accent-red">Generative AI Design</span> &amp; Handcrafted Digital Aesthetics.</h1>
+      <p>
+        Welcome to <strong>CRAFTORA</strong>—AI Design &amp; Digital Craftsmanship
+        by <strong>Shiv Arora</strong>, a B.Com student at GNDU USFS blending
+        creative AI video, thoughtful web design, and practical commerce workflows.
+      </p>
+      <div class="hero-actions">
+        <a href="contact.html" class="btn">Start a Project</a>
+        <a href="about.html" class="btn btn-outline">Read My Story</a>
+      </div>
+    </section>
+
+    <!-- Interactive Learning Philosophy -->
+    <section class="section">
+      <div class="card">
+        <h2 class="section-title" style="margin-bottom: 12px;">My Learning Philosophy</h2>
+        <p style="text-align: center; max-width: 680px; margin: 0 auto;">
+          I believe learning becomes truly valuable when we put knowledge into
+          practice and share what we discover. Click any area below to see the
+          tools and workflows I'm actively using.
+        </p>
+        <div class="info-box" style="margin-top: 24px;">
+          <h2>Click Any Area to See What I'm Up To</h2>
+          <div class="tags" id="topic-buttons">
+            <button type="button" class="tag-btn active" data-topic="ai">Artificial Intelligence</button>
+            <button type="button" class="tag-btn" data-topic="video">AI Creative Design</button>
+            <button type="button" class="tag-btn" data-topic="web">AI Digital Craftsmanship</button>
+            <button type="button" class="tag-btn" data-topic="study">B.Com Study Workflows</button>
+            <button type="button" class="tag-btn" data-topic="business">Commerce &amp; Growth</button>
+            <button type="button" class="tag-btn" data-topic="digital">Continuous Upskilling</button>
+          </div>
+          <div id="topic-detail" class="topic-detail">
+            <h3 id="detail-title">Artificial Intelligence</h3>
+            <p id="detail-desc">
+              Practicing structured prompting, research, and everyday problem-solving
+              to work smarter and faster.
+            </p>
+            <p id="detail-tools" class="detail-tools">
+              <strong>Tools &amp; Platforms:</strong> ChatGPT, Gemini, Claude
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2026 CRAFTORA &middot; Shiv Arora &middot; AI Design &amp; Digital Craftsmanship.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

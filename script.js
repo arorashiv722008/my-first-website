@@ -160,18 +160,41 @@ if (topicButtons.length > 0 && detailTitle) {
 }
 
 // 4. Connect / Hire Me form handling
-const contactForm = document.getElementById("contact-form");
+
+const contactForm = document.querySelector("#contactForm");
+
 if (contactForm) {
-  const contactName = document.getElementById("contact-name");
-  const serviceType = document.getElementById("service-type");
-  const contactStatus = document.getElementById("contact-status");
+    contactForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
 
-  contactForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const name = contactName.value.trim();
-    const service = serviceType.value;
+        const button = contactForm.querySelector(
+            'button[type="submit"]'
+        );
 
-    contactStatus.textContent = `Thanks, ${name}! Your inquiry for "${service}" has been received.`;
-    contactForm.reset();
-  });
+        button.disabled = true;
+        button.textContent = "Sending...";
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: "POST",
+                body: new FormData(contactForm),
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (response.ok) {
+                alert("Your message has been sent successfully!");
+                contactForm.reset();
+            } else {
+                alert("Unable to send your message. Please try again.");
+            }
+
+        } catch (error) {
+            alert("Network error. Please try again.");
+        } finally {
+            button.disabled = false;
+            button.textContent = "Send Message";
+        }
+    });
 }

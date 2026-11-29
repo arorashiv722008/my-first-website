@@ -3,7 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CRAFTORA - AI Creative Craft &amp; Design Studio | Shiv Arora</title>
+  <title>CRAFTORA | AI Video, Web Design &amp; Digital Craft by Shiv Arora</title>
+  <meta name="description" content="CRAFTORA is an AI creative studio by Shiv Arora offering AI video, web design and commerce workflows for creators and small businesses." />
+  <meta name="author" content="Shiv Arora" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#C92A2A" />
+  <link rel="canonical" href="https://craftoras.netlify.app/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='40' fill='%23C92A2A'/%3E%3Cpath d='M100 40 L114 86 L160 100 L114 114 L100 160 L86 114 L40 100 L86 86 Z' fill='%23FFFFFF'/%3E%3C/svg%3E" />
+
+  <!-- Open Graph / social sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="CRAFTORA" />
+  <meta property="og:title" content="CRAFTORA | AI Creative Studio by Shiv Arora" />
+  <meta property="og:description" content="AI video, web design and digital craftsmanship for creators and small businesses." />
+  <meta property="og:url" content="https://craftoras.netlify.app/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="CRAFTORA | AI Creative Studio by Shiv Arora" />
+  <meta name="twitter:description" content="AI video, web design and digital craftsmanship for creators and small businesses." />
+
+  <!-- Structured data: helps Google tell CRAFTORA apart from similar names -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://craftoras.netlify.app/#website",
+        "url": "https://craftoras.netlify.app/",
+        "name": "CRAFTORA",
+        "description": "AI creative craft and design studio by Shiv Arora.",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://craftoras.netlify.app/#person",
+        "name": "Shiv Arora",
+        "url": "https://craftoras.netlify.app/about",
+        "jobTitle": "Founder, CRAFTORA",
+        "affiliation": { "@type": "CollegeOrUniversity", "name": "Guru Nanak Dev University" },
+        "sameAs": []
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://craftoras.netlify.app/#studio",
+        "name": "CRAFTORA",
+        "url": "https://craftoras.netlify.app/",
+        "founder": { "@id": "https://craftoras.netlify.app/#person" },
+        "description": "AI video creation, web design and commerce workflows for creators and small businesses.",
+        "areaServed": "IN"
+      }
+    ]
+  }
+  </script>
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -19,7 +71,7 @@
 
   <header class="navbar">
     <a href="index.html" class="brand">
-      <svg viewBox="0 0 200 200" class="brand-svg" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 200 200" class="brand-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CRAFTORA logo">
         <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(35 100 100)" fill="none" stroke="#FFFFFF" stroke-width="16" />
         <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(-35 100 100)" fill="none" stroke="#FFFFFF" stroke-width="16" opacity="0.75" />
         <ellipse cx="100" cy="100" rx="68" ry="38" transform="rotate(90 100 100)" fill="none" stroke="#C92A2A" stroke-width="16" />
@@ -27,7 +79,7 @@
       </svg>
       <span>CRAFTORA</span>
     </a>
-    <nav class="nav-links">
+    <nav class="nav-links" aria-label="Main navigation">
       <a href="index.html" class="active">Home</a>
       <a href="services.html">Services</a>
       <a href="skills.html">Skills</a>
@@ -87,6 +139,21 @@
             </p>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- Static, crawlable summary of services (plain HTML so Google can read it) -->
+    <section class="section">
+      <div class="card">
+        <h2 class="section-title" style="margin-bottom: 12px;">What CRAFTORA Offers</h2>
+        <p style="text-align: center; max-width: 680px; margin: 0 auto;">
+          CRAFTORA is a student-led studio by Shiv Arora creating
+          <strong>AI video</strong>, <strong>web design</strong> and
+          <strong>commerce workflows</strong> for creators and small businesses.
+          See the <a href="services.html">full list of services</a>, browse
+          <a href="skills.html">skills and tools</a>, or
+          <a href="contact.html">get in touch</a> to start a project.
+        </p>
       </div>
     </section>
   </main>

@@ -5,7 +5,7 @@ const searchResults = document.getElementById("search-results");
 
 const siteIndex = [
   {
-    title: "CRAFTORA — AI Creative Craft & Design Studio",
+    title: "AI Handler — AI Creative Craft & Design Studio",
     info: "Empowering creators and digital artisans through generative AI design and handcrafted digital aesthetics.",
     url: "index.html"
   },
@@ -89,7 +89,7 @@ if (searchForm && searchResults) {
   });
 }
 
-// 2. Gently rotate and float the 3D Craftora Logo as you scroll
+// 2. Gently rotate and float the 3D AI Handler Logo as you scroll
 const logo3d = document.getElementById("logo-3d");
 if (logo3d) {
   window.addEventListener("scroll", () => {
@@ -145,7 +145,6 @@ const topicDetails = {
 if (topicButtons.length > 0 && detailTitle) {
   topicButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
-      // Remove active class from all buttons, then highlight the clicked one
       topicButtons.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
 
@@ -160,16 +159,13 @@ if (topicButtons.length > 0 && detailTitle) {
 }
 
 // 4. Connect / Hire Me form handling
-
 const contactForm = document.querySelector("#contactForm");
 
 if (contactForm) {
     contactForm.addEventListener("submit", async (event) => {
         event.preventDefault();
 
-        const button = contactForm.querySelector(
-            'button[type="submit"]'
-        );
+        const button = contactForm.querySelector('button[type="submit"]');
 
         button.disabled = true;
         button.textContent = "Sending...";
@@ -178,9 +174,7 @@ if (contactForm) {
             const response = await fetch(contactForm.action, {
                 method: "POST",
                 body: new FormData(contactForm),
-                headers: {
-                    "Accept": "application/json"
-                }
+                headers: { "Accept": "application/json" }
             });
 
             if (response.ok) {

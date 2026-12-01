@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact AI Handler | Start an AI Design Project with Shiv Arora</title>
-  <meta name="description" content="Get in touch with Shiv Arora at AI Handler to discuss AI video, website creation, GEO, ChatGPT Ads or a business and commerce project." />
+  <title>Contact AI Handler | Start an AI Project with Shiv Arora</title>
+  <meta name="description" content="Get in touch with Shiv Arora at AI Handler to discuss AI Website Development, AI Automation, AI Video Production, GEO, or a commerce project." />
   <meta name="author" content="Shiv Arora" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#C92A2A" />
@@ -15,11 +15,11 @@
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="AI Handler" />
   <meta property="og:title" content="Contact AI Handler | Shiv Arora" />
-  <meta property="og:description" content="Get in touch with Shiv Arora at AI Handler to discuss AI video, website creation, GEO, ChatGPT Ads or a business and commerce project." />
+  <meta property="og:description" content="Get in touch with Shiv Arora at AI Handler to discuss AI Website Development, AI Automation, AI Video Production, GEO, or a commerce project." />
   <meta property="og:url" content="https://aihandler.netlify.app/contact" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Contact AI Handler | Shiv Arora" />
-  <meta name="twitter:description" content="Get in touch with Shiv Arora at AI Handler to discuss AI video, website creation, GEO, ChatGPT Ads or a business and commerce project." />
+  <meta name="twitter:description" content="Get in touch with Shiv Arora at AI Handler to discuss AI Website Development, AI Automation, AI Video Production, GEO, or a commerce project." />
 
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -51,21 +51,24 @@
       <a href="about.html">About</a>
       <a href="contact.html" class="active">Connect</a>
     </nav>
-    <form id="site-search-form" class="nav-search">
-      <input type="search" id="site-search-input" placeholder="Search skills, tools..." aria-label="Search site" />
-      <button type="submit" class="search-btn">Search</button>
-    </form>
+    <div class="nav-actions">
+      <form id="site-search-form" class="nav-search">
+        <input type="search" id="site-search-input" placeholder="Search skills, tools..." aria-label="Search site" />
+        <button type="submit" class="search-btn">Search</button>
+      </form>
+      <a href="contact.html" class="btn nav-cta">Start a Project</a>
+    </div>
   </header>
 
   <div id="search-results" class="search-results" hidden></div>
 
   <main class="container">
-    <!-- Contact Form Section -->
+    <!-- Contact Form Section (Preserves Formspree endpoint) -->
     <section class="card form-card">
-      <span class="badge">AI Handler &middot; AI Design &amp; Digital Craftsmanship</span>
+      <span class="badge">AI Handler &middot; Project &amp; Collaboration Inquiry</span>
       <h1>Let's Connect</h1>
       <p>
-        Want to collaborate on AI creative design, handcrafted web builds, or commerce &amp; AI workflows? Send a message below!
+        Want to collaborate on AI Website Development, AI Automation, AI Video Production, or GEO? Send a message below!
       </p>
 
       <form id="contact-form" class="contact-form" action="https://formspree.io/f/meagwllj" method="POST">
@@ -78,11 +81,10 @@
         <label for="service-type">Topic / Collaboration</label>
         <select id="service-type" name="topic" required>
           <option value="">Select a topic...</option>
-          <option value="AI Creative Design">AI Creative Design (Video &amp; Visuals)</option>
-          <option value="AI Digital Craftsmanship">AI Digital Craftsmanship (Websites)</option>
+          <option value="AI Website Development">AI Website Development</option>
+          <option value="AI Automation & Workflows">AI Automation &amp; Workflows</option>
+          <option value="AI Video Production">AI Video Production</option>
           <option value="GEO (Generative Engine Optimization)">GEO (Generative Engine Optimization)</option>
-          <option value="ChatGPT Ads">ChatGPT Ads</option>
-          <option value="AI Tools & Workflows">AI Tools &amp; Workflows</option>
           <option value="Business & Commerce Project">Business &amp; Commerce Project</option>
           <option value="Networking / General">Networking / General</option>
         </select>
@@ -98,7 +100,26 @@
   </main>
 
   <footer class="footer">
-    <p>&copy; 2026 AI Handler &middot; Shiv Arora &middot; AI Design &amp; Digital Craftsmanship.</p>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <strong class="footer-brand">AI Handler</strong>
+        <p>AI Website Development, AI Automation, AI Video Production &amp; GEO by Shiv Arora.</p>
+      </div>
+      <div class="footer-col">
+        <strong>Pages</strong>
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="skills.html">Skills</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Connect</a>
+      </div>
+      <div class="footer-col">
+        <strong>Connect</strong>
+        <a href="contact.html">Project Inquiry Form</a>
+        <a href="https://github.com/arorashiv722008/my-first-website" target="_blank" rel="noopener">GitHub Repository</a>
+      </div>
+    </div>
+    <p class="footer-copy">&copy; 2026 AI Handler &middot; Shiv Arora &middot; Always learning. Always experimenting. Always improving.</p>
   </footer>
 
   <script src="script.js"></script>

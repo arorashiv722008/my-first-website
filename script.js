@@ -10,23 +10,23 @@ const siteIndex = [
     url: "index.html"
   },
   {
-    title: "AI Creative Design (BE10X)",
-    info: "Creating AI-generated videos and visual content with Google Flow and Google Vids.",
+    title: "AI Website Development",
+    info: "Handcrafting responsive websites using Antigravity, Lovable, HTML, CSS, and JavaScript.",
     url: "services.html"
   },
   {
-    title: "AI Digital Craftsmanship",
-    info: "Handcrafting responsive websites using Antigravity, Lovable, HTML, CSS, and JavaScript.",
+    title: "AI Automation & Workflows",
+    info: "Practical prompting, research, and everyday task automation workflows for students and small businesses.",
+    url: "services.html"
+  },
+  {
+    title: "AI Video Production (BE10X)",
+    info: "Creating AI-generated videos and visual content with Google Flow and Google Vids.",
     url: "services.html"
   },
   {
     title: "GEO (Generative Engine Optimization)",
     info: "Optimizing content and brand visibility for AI search engines and assistants.",
-    url: "services.html"
-  },
-  {
-    title: "ChatGPT Ads",
-    info: "Crafting targeted ad copy, hooks, and campaigns tailored for ChatGPT Ads.",
     url: "services.html"
   },
   {
@@ -158,37 +158,51 @@ if (topicButtons.length > 0 && detailTitle) {
   });
 }
 
-// 4. Connect / Hire Me form handling
-const contactForm = document.querySelector("#contactForm");
+// 4. Connect / Formspree form handling (preserves existing endpoint)
+const contactForm = document.getElementById("contact-form");
 
 if (contactForm) {
-    contactForm.addEventListener("submit", async (event) => {
-        event.preventDefault();
+  const contactStatus = document.getElementById("contact-status");
+  const contactName = document.getElementById("contact-name");
+  const serviceType = document.getElementById("service-type");
 
-        const button = contactForm.querySelector('button[type="submit"]');
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-        button.disabled = true;
-        button.textContent = "Sending...";
+    const button = contactForm.querySelector('button[type="submit"]');
+    const name = contactName ? contactName.value.trim() : "";
+    const topic = serviceType ? serviceType.value : "";
 
-        try {
-            const response = await fetch(contactForm.action, {
-                method: "POST",
-                body: new FormData(contactForm),
-                headers: { "Accept": "application/json" }
-            });
+    button.disabled = true;
+    button.textContent = "Sending...";
+    if (contactStatus) {
+      contactStatus.textContent = "Sending your message...";
+    }
 
-            if (response.ok) {
-                alert("Your message has been sent successfully!");
-                contactForm.reset();
-            } else {
-                alert("Unable to send your message. Please try again.");
-            }
+    try {
+      const response = await fetch(contactForm.action, {
+        method: "POST",
+        body: new FormData(contactForm),
+        headers: { "Accept": "application/json" }
+      });
 
-        } catch (error) {
-            alert("Network error. Please try again.");
-        } finally {
-            button.disabled = false;
-            button.textContent = "Send Message";
+      if (response.ok) {
+        if (contactStatus) {
+          contactStatus.textContent = name
+            ? `Thanks, ${name}! Your inquiry${topic ? ` for "${topic}"` : ""} has been sent.`
+            : "Your message has been sent successfully!";
         }
-    });
+        contactForm.reset();
+      } else if (contactStatus) {
+        contactStatus.textContent = "Unable to send your message. Please try again.";
+      }
+    } catch (error) {
+      if (contactStatus) {
+        contactStatus.textContent = "Network error. Please check your connection and try again.";
+      }
+    } finally {
+      button.disabled = false;
+      button.textContent = "Send Message";
+    }
+  });
 }

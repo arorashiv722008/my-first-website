@@ -30,6 +30,21 @@ const siteIndex = [
     url: "services.html"
   },
   {
+    title: "AI-Powered Marketing Solutions",
+    info: "AI-assisted content messaging, landing page copy frameworks, and campaign ideation.",
+    url: "index.html#services"
+  },
+  {
+    title: "Featured Projects — Google Flow Video, AI Automation & AI Handler",
+    info: "Personal website build, Google Flow video exercises, and AI automation workflow demos.",
+    url: "index.html#projects"
+  },
+  {
+    title: "Technologies — ChatGPT, Gemini, Claude, Copilot, Google Flow, n8n, Make",
+    info: "Tools regularly used and automation platforms currently being explored.",
+    url: "index.html#technologies"
+  },
+  {
     title: "Skills & Tools — AI, Commerce & Productivity",
     info: "ChatGPT, Gemini, Claude, Google Flow, Google Vids, Antigravity, Lovable, B.Com @ GNDU USFS.",
     url: "skills.html"
@@ -89,9 +104,10 @@ if (searchForm && searchResults) {
   });
 }
 
-// 2. Gently rotate and float the 3D AI Handler Logo as you scroll
+// 2. Gently rotate and float the 3D AI Handler Logo as you scroll (respects reduced-motion)
 const logo3d = document.getElementById("logo-3d");
-if (logo3d) {
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (logo3d && !prefersReducedMotion) {
   window.addEventListener("scroll", () => {
     const scrollY = window.scrollY;
     const rotateX = -12 + scrollY * 0.18;
@@ -158,7 +174,32 @@ if (topicButtons.length > 0 && detailTitle) {
   });
 }
 
-// 4. Connect / Formspree form handling (preserves existing endpoint)
+// 4. Accessible FAQ Accordion on Homepage
+const faqButtons = document.querySelectorAll(".faq-question");
+if (faqButtons.length > 0) {
+  faqButtons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const isExpanded = btn.getAttribute("aria-expanded") === "true";
+      const targetId = btn.getAttribute("aria-controls");
+      const answer = targetId ? document.getElementById(targetId) : null;
+
+      // Collapse other items for clean reading
+      faqButtons.forEach((otherBtn) => {
+        otherBtn.setAttribute("aria-expanded", "false");
+        const otherId = otherBtn.getAttribute("aria-controls");
+        const otherAns = otherId ? document.getElementById(otherId) : null;
+        if (otherAns) otherAns.hidden = true;
+      });
+
+      if (!isExpanded && answer) {
+        btn.setAttribute("aria-expanded", "true");
+        answer.hidden = false;
+      }
+    });
+  });
+}
+
+// 5. Connect / Formspree form handling (preserves existing endpoint)
 const contactForm = document.getElementById("contact-form");
 
 if (contactForm) {
